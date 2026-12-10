@@ -1,0 +1,161 @@
+// Inbox for Challenge 3. All companies, people and domains are fictional.
+// Links never navigate anywhere: tapping one just reveals where it really points.
+//
+// body: array of blocks. A block is a string (paragraph) or
+//   { link: 'shown text', href: 'real destination' } or
+//   { list: ['item', ...] }
+export const EMAILS = [
+  {
+    id: 'pw-expire',
+    fromName: 'Northwind IT Helpdesk',
+    fromAddr: 'it-helpdesk@northwlnd-logistics.com',
+    replyTo: null,
+    subject: 'URGENT: Your password expires in 2 hours',
+    time: '7:42 AM',
+    external: true,
+    auth: { spf: 'pass', dkim: 'none', dmarc: 'fail' },
+    attachments: [],
+    body: [
+      'Hello,',
+      'Our records show your network password will expire in 2 hours. To avoid losing access to email, payroll and the dispatch system, you must verify your account now.',
+      { link: 'https://portal.northwind-logistics.com/verify', href: 'http://northwind-logistics.com.account-verify.co/login.php' },
+      'Accounts not verified today will be locked and must be restored in person.',
+      'Thank you,\nIT Helpdesk',
+    ],
+    isPhish: true,
+    redFlags: [
+      'Lookalike sender domain: "northwlnd" uses a lowercase L in place of the i.',
+      'The link text shows the real portal, but the actual destination is account-verify.co. The real company name is just a subdomain in front of it.',
+      'Fake urgency and a threat ("2 hours", "locked") to rush you past thinking.',
+      'Real IT teams do not ask you to "verify" a password through an emailed link.',
+      'DMARC failed, so the sending domain could not prove the mail was authorized.',
+    ],
+  },
+  {
+    id: 'enrollment',
+    fromName: 'Jenna Reyes',
+    fromAddr: 'jreyes@northwind-logistics.com',
+    replyTo: null,
+    subject: 'Reminder: benefits open enrollment closes Friday',
+    time: '8:15 AM',
+    external: false,
+    auth: { spf: 'pass', dkim: 'pass', dmarc: 'pass' },
+    attachments: [],
+    body: [
+      'Hi team,',
+      'Quick reminder that open enrollment for 2027 benefits closes this Friday at 5 PM. If you want to make changes, log in to the employee portal the way you normally do and open the Benefits tab.',
+      { link: 'portal.northwind-logistics.com/benefits', href: 'https://portal.northwind-logistics.com/benefits' },
+      'If you have questions, stop by HR or call me at extension 112. No action is needed if you want to keep your current plan.',
+      'Thanks,\nJenna',
+    ],
+    isPhish: false,
+    explanation: [
+      'Sent from the real company domain, and SPF, DKIM and DMARC all pass.',
+      'The link text and the real destination match, and both point to the company portal.',
+      'No pressure or threat. It even says no action is needed.',
+      'It tells you to log in the way you normally do, and offers a phone extension to verify.',
+    ],
+  },
+  {
+    id: 'ceo-giftcards',
+    fromName: 'Dana Whitfield (CEO)',
+    fromAddr: 'dana.whitfield.ceo@gmail.com',
+    replyTo: null,
+    subject: 'Quick favor',
+    time: '9:03 AM',
+    external: true,
+    auth: { spf: 'pass', dkim: 'pass', dmarc: 'pass' },
+    attachments: [],
+    body: [
+      'Are you at your desk? I need a quick favor.',
+      "I'm stuck in back-to-back meetings with a client and need you to pick up six $200 gift cards for a customer appreciation surprise. I'll reimburse you today.",
+      'Scratch off the backs and send me photos of the codes. Please keep this between us for now, I want it to be a surprise.',
+      'Sent from my phone',
+    ],
+    isPhish: true,
+    redFlags: [
+      'An executive writing from a personal Gmail address, not the company domain.',
+      'Gift card requests are one of the most common scams. No real business pays clients this way.',
+      'Asks for secrecy ("keep this between us") so you won\'t check with anyone.',
+      'Uses authority plus urgency, and the "sent from my phone" line explains away the odd style.',
+      'SPF, DKIM and DMARC pass here because it really is from gmail.com. Passing authentication only proves which domain sent it, not that the sender is trustworthy.',
+    ],
+  },
+  {
+    id: 'inspection',
+    fromName: 'Tom Nguyen',
+    fromAddr: 'tnguyen@northwind-logistics.com',
+    replyTo: null,
+    subject: 'Truck 14 brake inspection moved to Thursday',
+    time: '10:27 AM',
+    external: false,
+    auth: { spf: 'pass', dkim: 'pass', dmarc: 'pass' },
+    attachments: ['Brake_Inspection_Schedule_Dec.xlsx'],
+    body: [
+      'Sam,',
+      'Parts for the slack adjusters on Truck 14 are delayed, so the brake inspection is moving from Tuesday to Thursday morning. Updated bay schedule is attached.',
+      'Let me know if Thursday conflicts with the PM on Truck 9.',
+      'Tom',
+    ],
+    isPhish: false,
+    explanation: [
+      'Internal sender on the real domain, and all authentication checks pass.',
+      'Specific, expected work details from your own supervisor.',
+      'The attachment type (.xlsx schedule) fits the message, and nothing asks for logins, money or secrecy.',
+    ],
+  },
+  {
+    id: 'vendor-bank',
+    fromName: 'Fleet Parts Direct Billing',
+    fromAddr: 'billing@fleetpartsdirect.com',
+    replyTo: 'fleetparts.billing@outlook.com',
+    subject: 'RE: Invoice #4471 - updated remittance details',
+    time: '11:50 AM',
+    external: true,
+    auth: { spf: 'fail', dkim: 'none', dmarc: 'fail' },
+    attachments: ['Invoice_4471_Updated.html'],
+    body: [
+      'Good morning,',
+      'Due to an audit with our bank, we have updated our remittance account. Please use the new banking details in the attached invoice for payment of Invoice #4471 ($18,240.00) and all future payments.',
+      'Payment is now past due. To avoid a hold on your parts account, please process today and reply with confirmation.',
+      'Regards,\nAccounts Receivable\nFleet Parts Direct',
+    ],
+    isPhish: true,
+    redFlags: [
+      'Reply-To goes to an outlook.com address, not the vendor\'s domain. Your reply would go straight to the attacker.',
+      'SPF and DMARC fail, so this was not sent by Fleet Parts Direct\'s mail servers.',
+      'Change of bank details plus "past due" pressure. This is classic Business Email Compromise.',
+      'An .html "invoice" attachment is a common way to deliver a fake login page.',
+      'Real fix: verify any payment change by calling the vendor at a number you already have on file, never one from the email.',
+    ],
+  },
+  {
+    id: 'order-shipped',
+    fromName: 'Fleet Parts Direct',
+    fromAddr: 'orders@fleetpartsdirect.com',
+    replyTo: null,
+    subject: 'Your order #88213 has shipped',
+    time: '1:12 PM',
+    external: true,
+    auth: { spf: 'pass', dkim: 'pass', dmarc: 'pass' },
+    attachments: [],
+    body: [
+      'Hi Northwind Logistics,',
+      'Good news! Order #88213 (2x slack adjuster, 1x brake chamber) has shipped and should arrive Wednesday.',
+      { link: 'Track your shipment', href: 'https://www.fleetpartsdirect.com/orders/88213/tracking' },
+      'Thanks for your business.',
+    ],
+    isPhish: false,
+    explanation: [
+      'External, but from a known vendor domain with SPF, DKIM and DMARC all passing.',
+      'It matches a real order (the parts Tom mentioned for Truck 14).',
+      "The tracking link goes to the vendor's own website, and nothing asks for money, logins or secrecy.",
+      'Being external is not the same as being malicious. Judge the whole message.',
+    ],
+  },
+];
+
+export const PHISHING_FLAG = 'NW{h0v3r_b3f0r3_y0u_cl1ck}';
+
+// Simple lookalike check used by the "secure mode" mail client.
+export const COMPANY_DOMAIN = 'northwind-logistics.com';

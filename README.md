@@ -2,7 +2,7 @@
 
 An interactive web security lab I built to show hands-on offensive and defensive skills. You attack a fake company's employee portal, capture a flag in each challenge, then flip the app into **secure mode** and watch the same attack fail.
 
-**[▶ Try the live demo](https://YOUR-USERNAME.github.io/vuln-lab-portal/)**
+**[▶ Try the live demo](https://Tacious126.github.io/vuln-lab-portal/)**
 
 <!-- Add screenshots here, e.g. ![Home](docs/home.png) -->
 
@@ -75,8 +75,8 @@ Northwind Logistics, its employees, and its domains are fictional. This project 
 
 Built by Austin. I'm a fleet mechanic moving into penetration testing, with the Google Cybersecurity and Google IT Support certificates and ongoing practice on TryHackMe.
 
-- GitHub: https://github.com/YOUR-USERNAME
-- LinkedIn: https://www.linkedin.com/in/YOUR-PROFILE
+- GitHub: https://github.com/Tacious126
+- LinkedIn: https://www.linkedin.com/in/austin-longo-818063139
 
 ## License
 

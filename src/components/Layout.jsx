@@ -5,8 +5,8 @@ import { CHALLENGES } from '../lib/challenges';
 // Update these with your own links before publishing.
 const AUTHOR = {
   name: 'Austin',
-  github: 'https://github.com/YOUR-USERNAME',
-  linkedin: 'https://www.linkedin.com/in/YOUR-PROFILE',
+  github: 'https://github.com/Tacious126',
+  linkedin: 'https://www.linkedin.com/in/austin-longo-818063139',
 };
 
 export default function Layout({ children }) {

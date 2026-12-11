@@ -27,7 +27,7 @@ export default function Layout({ children }) {
               <NavLink key={c.id} to={c.path} className="nav-link">
                 <span className={`dot ${solved[c.id] ? 'dot-done' : ''}`} />
                 <span className="nav-num">{c.number}</span>
-                <span className="nav-label">{c.title.split(' (')[0]}</span>
+                <span className="nav-label">{c.short}</span>
               </NavLink>
             ))}
           </nav>

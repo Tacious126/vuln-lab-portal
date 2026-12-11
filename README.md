@@ -13,6 +13,8 @@ An interactive web security lab I built to show hands-on offensive and defensive
 | 1 | **Leaked Password Hashes** | Identify unsalted MD5 hashes in a leaked database dump, run a dictionary attack, and log in as the IT admin. Then compare against salted bcrypt with live, measured crack speeds. | OWASP A04:2025 Cryptographic Failures, A07:2025 Authentication Failures |
 | 2 | **Broken Access Control (IDOR)** | Logged in as a regular employee, tamper with the record ID in the URL or the built-in API console to read the admin's private HR record. | OWASP A01:2025 Broken Access Control, CWE-639 |
 | 3 | **Phishing Inbox** | Triage six emails. Spot lookalike domains, mismatched links, Reply-To tricks and Business Email Compromise, without flagging the real messages. | MITRE ATT&CK T1566 Phishing |
+| 4 | **SQL Injection** | Bypass a login against a real SQLite database (running in the browser via WebAssembly), then use UNION-based injection in a search box to dump the users table. | OWASP A05:2025 Injection, CWE-89 |
+| 5 | **Stored Cross-Site Scripting** | Post a payload to a shop bulletin board, get it to run in the admin's browser, and steal his session cookie. | OWASP A05:2025 Injection, CWE-79 |
 
 Every challenge follows the same loop:
 
@@ -26,6 +28,8 @@ Every challenge follows the same loop:
 - **Password attacks:** hash identification, dictionary attacks, why salting matters, why bcrypt/Argon2 beat MD5, realistic GPU crack-rate math.
 - **Access control testing:** reading HTTP requests, parameter tampering, the difference between authentication and authorization, server-side ownership checks.
 - **Social engineering defense:** email header analysis, SPF/DKIM/DMARC, link inspection, BEC red flags and out-of-band verification.
+- **Injection attacks:** SQL login bypass, UNION-based data extraction, stacked queries, stored XSS and session cookie theft.
+- **Injection defenses:** parameterized queries, least-privilege database accounts, output encoding, HTML sanitizing, Content Security Policy with nonces, HttpOnly cookies.
 - **Secure development:** each fix is shown as working code, not just a description.
 - **Front-end engineering:** React 18, React Router, Vite, responsive layout that works on a phone, CI/CD to GitHub Pages with GitHub Actions.
 
@@ -34,6 +38,8 @@ Every challenge follows the same loop:
 - **React + Vite**, plain JavaScript, no UI framework.
 - **Simulated backend** in `src/lib/fakeApi.js`. Everything runs in the browser, so the lab is safe to attack and free to host.
 - **Real crypto:** password hashing uses actual MD5 (`spark-md5`) and bcrypt (`bcryptjs`), so the speed difference you see is measured live, not faked.
+- **Real SQL:** the SQL injection challenge runs genuine SQLite compiled to WebAssembly (`sql.js`), loaded only when you open that challenge.
+- **Contained XSS:** the bulletin board renders inside a sandboxed iframe (`sandbox="allow-scripts"`, no same-origin) with a strict CSP and a fake cookie, so injected scripts can't reach the real page or the network.
 - **Flags** are verified against SHA-256 hashes with the Web Crypto API.
 - **HashRouter** so routing works on GitHub Pages and the IDOR challenge still has an editable URL.
 - Progress and score are saved in `localStorage`.

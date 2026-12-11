@@ -12,7 +12,7 @@ export default function Home() {
         <h1>Hack the Northwind employee portal. Then fix it.</h1>
         <p className="lead">
           Northwind Logistics is a made-up trucking company with some very real security problems. Work
-          through three hands-on challenges, capture a flag in each, then flip the lab into secure mode
+          through five hands-on challenges, capture a flag in each, then flip the lab into secure mode
           and watch the same attack fail.
         </p>
         <div className="row gap wrap">

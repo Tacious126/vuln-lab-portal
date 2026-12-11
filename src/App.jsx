@@ -6,6 +6,8 @@ import Home from './pages/Home';
 import PasswordChallenge from './challenges/PasswordChallenge';
 import IdorChallenge from './challenges/IdorChallenge';
 import PhishingChallenge from './challenges/PhishingChallenge';
+import SqlChallenge from './challenges/SqlChallenge';
+import XssChallenge from './challenges/XssChallenge';
 import { CURRENT_SESSION } from './data/users';
 
 function ScrollToTop() {
@@ -31,6 +33,8 @@ export default function App() {
             <Route path="/idor" element={<Navigate to={`/idor/employees/${CURRENT_SESSION.userId}`} replace />} />
             <Route path="/idor/employees/:id" element={<IdorChallenge />} />
             <Route path="/phishing" element={<PhishingChallenge />} />
+            <Route path="/sqli" element={<SqlChallenge />} />
+            <Route path="/xss" element={<XssChallenge />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Layout>

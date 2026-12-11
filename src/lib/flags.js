@@ -5,6 +5,8 @@ const FLAG_HASHES = {
   password: '9dae8816076bf2c47959d230a9eb34086f92370ba75aecbccc42a8309cbc5456',
   idor: 'da1dc9826d212e0919a702127c3fa7751707fe6fe4da3b9bb9b1d4a822767f6d',
   phishing: 'e391d3b0d653734227f73fd2491bb62cca98e4475179daafd865d68f1407da5c',
+  sqli: 'f404bcf2cdfaa087739c3746e0330011eae123d57a85b8ba4d0ff337709d79c5',
+  xss: '580af04d3528bc4f11689ed6d0d2ca3dc489dc64efa611eba34068e6c0765bd2',
 };
 
 export async function sha256Hex(text) {
